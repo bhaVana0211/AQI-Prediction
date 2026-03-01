@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AQI Input</title>
+    <style>
+        body{
+            margin:0;
+            font-family:Segoe UI;
+            background: linear-gradient(135deg,#a8edea,#fed6e3,#d4fc79,#96e6a1);
+            background-size:400% 400%;
+            animation: gradientMove 15s ease infinite;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        @keyframes gradientMove{
+            0%{background-position:0% 50%;}
+            50%{background-position:100% 50%;}
+            100%{background-position:0% 50%;}
+        }
+
+        .card{
+            background:white;
+            padding:30px;
+            border-radius:20px;
+            width:420px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        h2{
+            text-align:center;
+        }
+
+        select,input{
+            width:100%;
+            padding:8px;
+            margin:8px 0;
+            border-radius:6px;
+            border:1px solid #ccc;
+        }
+
+        button{
+            width:100%;
+            padding:10px;
+            background:#43a047;
+            color:white;
+            border:none;
+            border-radius:8px;
+            cursor:pointer;
+        }
+
+        button:hover{
+            background:#2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🌿 AQI Prediction Input</h2>
+
+    <form action="/predict" method="POST">
+
+        <label>Select City</label>
+        <select name="city" required>
+            {% for city in cities %}
+                <option value="{{ city }}">{{ city }}</option>
+            {% endfor %}
+        </select>
+
+        <input type="number" step="any" name="pm25" placeholder="PM2.5" required>
+        <input type="number" step="any" name="pm10" placeholder="PM10" required>
+        <input type="number" step="any" name="no" placeholder="NO" required>
+        <input type="number" step="any" name="no2" placeholder="NO2" required>
+        <input type="number" step="any" name="nox" placeholder="NOx" required>
+        <input type="number" step="any" name="co" placeholder="CO" required>
+        <input type="number" step="any" name="so2" placeholder="SO2" required>
+        <input type="number" step="any" name="o3" placeholder="O3" required>
+
+        <button type="submit">Predict AQI</button>
+    </form>
+</div>
+
+</body>
+</html>

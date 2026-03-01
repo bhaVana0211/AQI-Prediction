@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>AQI Result</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body{
+            margin:0;
+            font-family:Segoe UI;
+            background: linear-gradient(135deg,#d4fc79,#96e6a1);
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            height:100vh;
+        }
+
+        .card{
+            background:white;
+            padding:40px;
+            border-radius:20px;
+            text-align:center;
+            width:500px;
+            box-shadow:0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .value{
+            font-size:20px;
+            margin:10px 0;
+        }
+
+        a{
+            display:inline-block;
+            margin-top:20px;
+            padding:10px 20px;
+            background:#43a047;
+            color:white;
+            text-decoration:none;
+            border-radius:8px;
+        }
+
+        a:hover{
+            background:#2e7d32;
+        }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>🌍 AQI Comparison</h2>
+
+    <p><b>City:</b> {{ city }}</p>
+
+    <div class="value">
+        Actual AQI (Dataset): <b>{{ actual }}</b>
+    </div>
+
+    <div class="value">
+        Predicted AQI (Model): <b>{{ predicted }}</b>
+    </div>
+
+    <canvas id="chart"></canvas>
+
+    <br>
+    <a href="/">Predict Again</a>
+</div>
+
+<script>
+const actual = JSON.parse('{{ actual | tojson }}');
+const predicted = JSON.parse('{{ predicted | tojson }}');
+
+new Chart(document.getElementById("chart"), {
+    type: "bar",
+    data: {
+        labels: ["Actual", "Predicted"],
+        datasets: [{
+            label: "AQI Comparison",
+            data: [actual, predicted],
+            backgroundColor: ["#4CAF50", "#FF9800"]
+        }]
+    },
+    options: {
+        responsive: true,
+        plugins: { legend: { display: false } },
+        scales: { y: { beginAtZero: true } }
+    }
+});
+</script>
+
+</body>
+</html>
